@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What is man that you are mindful of him?</title>
+<title>Have you ever considered the heavens?</title>
 <meta name="description" content="Imagination and the Christmas story: imagine yourself as one of the shepherds the night the sky opened.">
 <meta name="author" content="Aaron Connolly">
 <meta property="og:type" content="article">
-<meta property="og:title" content="What is man that you are mindful of him?">
+<meta property="og:title" content="Have you ever considered the heavens?">
 <meta property="og:description" content="Imagination and the Christmas story: imagine yourself as one of the shepherds the night the sky opened.">
 <meta property="og:url" content="https://www.aaronconnolly.com/imagination-and-the-christmas-story/">
 <link rel="canonical" href="https://www.aaronconnolly.com/imagination-and-the-christmas-story/">
@@ -36,12 +36,13 @@ h1,h2,.card,.glory{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif}
   2. Paragraphs and images after the scene: add them to <section class="essay">.
      Give anything data-anim="fade-up", "zoom", "drift-left" or "drift-right" and it animates in as it scrolls into view.
      The heavens close as the paragraph with id="depart" scrolls up the screen; the shepherds start talking once it has.
+     The land melts away and the reader flies through space as the paragraph with id="fly" scrolls up.
 -->
 
 <style>
 #story{position:relative}
-#scene{position:relative;height:900vh;margin-top:-100vh}
-#stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#05040e}
+#scene{position:relative;height:1150vh;margin-top:-100vh}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#05040e}
 #stage canvas,#sky,#flash{position:absolute;inset:0;width:100%;height:100%}
 #sky{perspective:1400px;perspective-origin:50% 45%}
 .half{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
@@ -52,7 +53,8 @@ h1,h2,.card,.glory{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif}
 #halfR .shade{background:linear-gradient(270deg,rgba(0,0,8,0) 0%,rgba(0,0,10,.55) 50%)}
 #fx{pointer-events:none}
 #flash{background:radial-gradient(circle at 50% 40%,#fff 0,#fff3d6 40%,#ffd38a 100%);opacity:0;pointer-events:none}
-#land{position:absolute;left:0;bottom:0;width:100%;height:42vh;display:block}
+#land{position:absolute;left:0;bottom:0;width:100%;height:42vh;display:block;transform-origin:50% 100%}
+#sky{transform-origin:50% 19%}
 #land .wake,#land .alert,#land .talk,#land .town{opacity:0}
 #land .sleep,#land .graze,#land .wake,#land .alert,#land .talk,#land .town{transition:opacity .9s ease}
 #land[data-s=wake] .sleep,#land[data-s=wake] .graze,#land[data-s=talk] .sleep{opacity:0}
@@ -72,6 +74,7 @@ h1,h2,.card,.glory{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif}
       <div class="half" id="halfL"><div class="clip"><div class="face"></div><div class="shade"></div></div></div>
       <div class="half" id="halfR"><div class="clip"><div class="face"></div><div class="shade"></div></div></div>
     </div>
+    <canvas id="space"></canvas>
     <canvas id="fx"></canvas>
 
     <svg id="land" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-label="Shepherds asleep by a small fire with sheep grazing on the hills">
@@ -149,6 +152,7 @@ h1,h2,.card,.glory{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif}
   .beat[data-side=right]{justify-content:flex-end}
   .beat[data-side=center]{justify-content:center;text-align:center}
   .card{max-width:min(21rem,82vw);font-size:clamp(18px,1.7vw,23px);line-height:1.38;font-weight:500;padding:16px 20px;background:rgba(5,7,18,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-radius:3px;box-shadow:0 0 0 1px rgba(255,216,148,.12)}
+  .card.scripture{font-style:italic;font-weight:600;font-size:clamp(20px,1.9vw,26px);line-height:1.32}
   .card small{display:block;margin-top:10px;font:italic 14px/1.4 "EB Garamond",serif;color:var(--dim)}
   .title{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-align:center;max-width:46rem}
   .title h1{margin:0;font-size:clamp(36px,5.6vw,76px);line-height:1.02;font-weight:500;text-shadow:0 2px 30px rgba(0,0,0,.8)}
@@ -160,24 +164,28 @@ h1,h2,.card,.glory{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif}
   [data-anim].in{opacity:1;transform:none}
   </style>
   <div class="beats">
-    <div class="beat" data-p="0" data-side="center"><div class="card title" data-anim="fade-up"><h1>What is man that you are mindful of him?</h1></div></div>
+    <div class="beat" data-p="0" data-side="center"><div class="card title" data-anim="fade-up"><h1>Have you ever considered the heavens?</h1></div></div>
     <div class="beat" data-p="0.07"><div class="card" data-anim="fade-up">Crickets chirped and sheep grazed quietly as a small fire cracked. Tired shepherds sat looking at the flames, at their flock and back to the flames. And then without warning…</div></div>
-    <div class="beat" data-p="0.65" data-side="right"><div class="card" data-anim="fade-up">“An angel of the Lord appeared to them, and the glory of the Lord shone around them, and they were terrified.”</div></div>
+    <div class="beat" data-p="0.65" data-side="center"><div class="glory" data-anim="fade-up">“An angel of the Lord appeared to them, and the glory of the Lord shone around them, and they were terrified.”</div></div>
     <div class="beat" data-p="0.72"><div class="card" data-anim="fade-up">In terror and wonder the shepherds looked up.</div></div>
-    <div class="beat" data-p="0.79" data-side="right"><div class="card" data-anim="fade-up">But the angel said to them, “Do not be afraid. I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; he is the Messiah, the Lord. This will be a sign to you: You will find a baby wrapped in cloths and lying in a manger.”</div></div>
-    <div class="beat" data-p="0.925"><div class="card" data-anim="fade-up">Suddenly a great company of the heavenly host appeared with the angel, praising God and saying,</div></div>
-    <div class="beat" data-p="0.975" data-side="center"><div class="glory" data-anim="zoom">“Glory to God in the highest heaven, and on earth peace to those on whom his favor rests.”</div></div>
+    <div class="beat" data-p="0.79" data-side="center"><div class="glory" data-anim="fade-up">But the angel said to them, “Do not be afraid. I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; he is the Messiah, the Lord. This will be a sign to you: You will find a baby wrapped in cloths and lying in a manger.”</div></div>
+    <div class="beat" data-p="0.925" data-side="center"><div class="glory" data-anim="fade-up">Suddenly a great company of the heavenly host appeared with the angel, praising God and saying,</div></div>
+    <div class="beat" data-p="0.975" data-side="center" data-low="1"><div class="glory" data-anim="zoom">“Glory to God in the highest heaven, and on earth peace to those on whom his favor rests.”</div></div>
   </div>
 </section>
 
 <style>
-.essay{position:relative;padding:45vh 16px 70vh}
+.essay{position:relative;padding:45vh 16px 150vh}
 .essay>*{max-width:min(30rem,100%);margin-left:auto;margin-right:auto}
 @media(min-width:900px){.essay>*{margin-left:6vw}}
 .essay h2{font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:500;margin-bottom:28px;text-shadow:0 2px 24px rgba(0,0,0,.9)}
-.essay p{margin-top:0;margin-bottom:22vh;color:#ece5d4;padding:16px 20px;background:rgba(5,7,18,.6);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-radius:3px;box-shadow:0 0 0 1px rgba(255,216,148,.12)}
+.essay p{margin-top:0;margin-bottom:8vh;color:#ece5d4;padding:16px 20px;background:rgba(5,7,18,.6);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-radius:3px;box-shadow:0 0 0 1px rgba(255,216,148,.12)}
 .essay .short{font:500 clamp(24px,2.6vw,32px)/1.25 "Cormorant Garamond",Georgia,serif}
-.essay .verse{font-style:italic;font-size:19px}
+.essay .verse{font:italic 600 clamp(28px,4.2vw,54px)/1.08 "Cormorant Garamond","EB Garamond",Georgia,serif;color:#fff8e6;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;max-width:38rem;text-shadow:0 1px 3px rgba(30,8,0,.9),0 0 14px rgba(40,12,0,.75),0 0 40px rgba(255,170,80,.55)}
+@media(min-width:900px){.essay .verse{margin-left:6vw}}
+.essay .psalm,.essay p.psalm{margin-left:auto;margin-right:auto;width:fit-content;max-width:min(38rem,100%)}
+.essay .psalm .l{display:block;padding-left:1em;text-indent:-1em}.essay .psalm .in{padding-left:2.4em}
+@media (pointer:coarse){.card,.essay p{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,7,18,.8)}}
 </style>
 <section class="essay">
   <h2 data-anim="fade-up">You have heard this story before…</h2>
@@ -190,9 +198,9 @@ h1,h2,.card,.glory{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif}
   <p class="verse" id="depart" data-anim="fade-up">When the angels had left them and gone into heaven, the shepherds said to one another, “Let’s go to Bethlehem and see this thing that has happened, which the Lord has told us about.”</p>
   <p class="short" data-anim="fade-up">They went to see it for themselves.</p>
   <p data-anim="fade-up">Can I encourage you this Christmas to look into this story? It is not hollow, but it is full! Take your imagination with you because you will need it.</p>
-  <p data-anim="fade-up">Without an imagination no one dreams of making LLMs, AI systems, flying cars or space travel. Without conjuring in their mind unrealized thoughts and dreams no one writes compelling stories, poetry or movies. Without an imagination no one can envision or realize for themselves a dream.</p>
-  <p data-anim="fade-up">Without an imagination you can’t fathom the depths of your own depravity and neither can you conceptualize how much you’re loved in spite of it.</p>
-  <p data-anim="fade-up">Use your imagination this Christmas to consider what the claims these events make upon your life mean for you and for eternity.</p>
+  <p id="fly" data-anim="fade-up">Without an imagination you can’t fathom the depths of your own depravity and neither can you conceptualize how much you’re loved in spite of it. King David wrote in Psalm 8:</p>
+  <p class="verse psalm" data-anim="fade-up"><span class="l">When I consider your heavens,</span><span class="l in">the work of your fingers,</span><span class="l">the moon and the stars,</span><span class="l in">which you have set in place,</span><span class="l">what is mankind that you are mindful of them,</span><span class="l in">human beings that you care for them?</span></p>
+  <p data-anim="fade-up">This holiday season I hope you take a moment or two to consider the claims that Christmas makes and what these events mean for you.</p>
 </section>
 </div>
 
@@ -205,6 +213,9 @@ const flashEl=$('#flash'),land=$('#land'),lit=$('#lit'),hint=$('#hint');
 const shL=HL.querySelector('.shade'),shR=HR.querySelector('.shade');
 const clipL=HL.querySelector('.clip'),clipR=HR.querySelector('.clip');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lite=matchMedia('(pointer:coarse)').matches||innerWidth<700; // phones and tablets: lighter rendering
+const space=document.getElementById('space'),spc=space.getContext('2d'),skyEl=document.getElementById('sky'),flyEl=document.getElementById('fly');
+let last=new WeakMap();function put(el,k,v){let m=last.get(el);if(!m)last.set(el,m={});if(m[k]===v)return;m[k]=v;if(k==='opacity'&&el===lit)el.setAttribute('opacity',v);else el.style[k]=v}
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const seg=(p,a,b)=>clamp((p-a)/(b-a));
 const eio=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
@@ -269,15 +280,15 @@ const seamX=yL=>{const d=yL-ysL;return SW/2+amp*(.75*Math.sin(d*k1)+.3*Math.sin(
 
 let built=0;
 function build(){
-  W=innerWidth;H=innerHeight;OX=.25*W;OY=.4*H;SW=1.5*W;SH=1.4*H;
+  W=stage.clientWidth||innerWidth;H=stage.clientHeight||innerHeight;OX=.25*W;OY=.4*H;SW=1.5*W;SH=1.4*H;
   starY=H*.19;cx=W/2;cy=starY;ysL=OY+starY;
   feetY=H*.7;AH=Math.min(H*.44,W*.62);
   amp=Math.min(W*.035,42);k1=2*Math.PI/(H*.55);k2=2*Math.PI/(H*.21);
   D=2*Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))*1.03;
   s=Math.min(W/1000,H/780);
-  const dpr=devicePixelRatio||1;dprI=Math.min(dpr,1.5);
+  const dpr=devicePixelRatio||1;dprI=lite?1:Math.min(dpr,1.5);
   genStars();
-  const sc=Math.min(dpr,1.5),oc=document.createElement('canvas');oc.width=SW*sc|0;oc.height=SH*sc|0;
+  const sc=Math.min(dpr,lite?1.25:1.5),oc=document.createElement('canvas');oc.width=SW*sc|0;oc.height=SH*sc|0;
   paint(oc.getContext('2d'),-OX,-OY,SW,SH,sc,true);
   const id=++built;
   oc.toBlob(b=>{if(id!==built)return;const u=URL.createObjectURL(b);
@@ -285,16 +296,16 @@ function build(){
   const lsc=Math.min(dpr,1.25);layer=document.createElement('canvas');layer.width=D*lsc|0;layer.height=D*lsc|0;
   paint(layer.getContext('2d'),cx-D/2,cy-D/2,D,D,lsc,false);
   for(const h of[HL,HR]){h.style.width=SW+'px';h.style.height=SH+'px'}
-  for(const c of[inner,fx]){c.width=W*dprI|0;c.height=H*dprI|0}
-  lastGap='';setGap(0);genHost();
+  for(const c of[inner,fx,space]){c.width=W*dprI|0;c.height=H*dprI|0}
+  lastGap='';last=new WeakMap();setGap(0);genHost();genFly();
 }
 
 // The tear: an almond-shaped parting that grows outward from the north star
 function setGap(a,lid=-1){
   const key=a.toFixed(3)+'|'+Math.round(lid);if(key===lastGap)return;lastGap=key;
   const G=Math.max(W*.11,70)*a,span=H*(.05+1.4*eo(a)),L=[],R=[];
-  for(let y=0;y<=SH+7;y+=7){const yy=Math.min(y,SH),d=(yy-ysL)/span,pr=(d*d<1?(1-d*d)**.6:0)*(lid<0?1:clamp((yy-lid)/(H*.3))**.8),g=G*pr/2,x=seamX(yy);
-    L.push(`${(x-g).toFixed(1)}px ${yy.toFixed(1)}px`);R.push(`${(x+g).toFixed(1)}px ${yy.toFixed(1)}px`)}
+  const st=lite?14:7;for(let y=0;y<=SH+st;y+=st){const yy=Math.min(y,SH),d=(yy-ysL)/span,pr=(d*d<1?(1-d*d)**.6:0)*(lid<0?1:clamp((yy-lid)/(H*.3))**.8),g=G*pr/2,x=seamX(yy);
+    L.push(`${(x-g+.9).toFixed(1)}px ${yy.toFixed(1)}px`);R.push(`${(x+g-.9).toFixed(1)}px ${yy.toFixed(1)}px`)}
   clipL.style.clipPath=`polygon(0 0,${L.join(',')},0 ${SH}px)`;
   clipR.style.clipPath=`polygon(${SW}px 0,${R.join(',')},${SW}px ${SH}px)`;
 }
@@ -371,7 +382,7 @@ function drawAngel(c,t,g){
   c.globalCompositeOperation='source-over';
   const rob=c.createLinearGradient(0,y-h*.95,0,y+h*.02);
   rob.addColorStop(0,`rgba(255,255,253,${a})`);rob.addColorStop(.65,`rgba(252,249,240,${.96*a})`);rob.addColorStop(.92,`rgba(255,244,220,${.55*a})`);rob.addColorStop(1,'rgba(255,236,200,0)');
-  c.shadowColor=`rgba(255,226,165,${.95*a})`;c.shadowBlur=46*s+8;c.fillStyle=rob;c.beginPath();figurePath(c,x,y,h,ANNOUNCE,false);c.fill();c.shadowBlur=0;
+  if(!lite){c.shadowColor=`rgba(255,226,165,${.95*a})`;c.shadowBlur=46*s+8}c.fillStyle=rob;c.beginPath();figurePath(c,x,y,h,ANNOUNCE,false);c.fill();c.shadowBlur=0;
   c.strokeStyle=`rgba(196,176,140,${.3*a})`;c.lineWidth=Math.max(.8,h*.004);c.beginPath();
   for(const f of[-.62,-.3,.05,.38,.66]){const fx0=x+f*h*.07,fx1=x+f*h*.19;c.moveTo(fx0,y-h*.5);c.quadraticCurveTo(fx0+(fx1-fx0)*.4+Math.sin(t*.7+f*5)*h*.006,y-h*.25,fx1,y-h*.01)}
   c.stroke();
@@ -446,31 +457,61 @@ function drawFx(t,zip,a,boost,stitch=0){
   c.globalCompositeOperation='source-over';
 }
 
-function placeBeats(){const sceneVh=scene.offsetHeight/innerHeight*100,range=sceneVh-100;
-  for(const b of document.querySelectorAll('.beat')){const p=+b.dataset.p||0;b.style.top=`calc(${p*range}vh + ${p===0?28:b.querySelector('.glory')?54:34}vh)`}}
+let flyStars=[];
+const COOL=['#ffffff','#dfe7ff','#c4d2ff','#fff2dc','#ffe3b8'];
+function genFly(){const r=rng(5);flyStars=[];const n=lite?650:1300;
+  for(let i=0;i<n;i++)flyStars.push({x:r()*2-1,y:r()*2-1,z:.05+r()*.95,c:COOL[(r()*COOL.length)|0]})}
+function drawSpace(dt,fly,warp){
+  const c=spc;c.setTransform(dprI,0,0,dprI,0,0);c.clearRect(0,0,W,H);if(fly<=0)return;
+  const vx=W/2,vy=starY,F=Math.max(W,H)*.55,k=Math.min(1.4,s+.5),r=Math.random;
+  // once the land is gone, keep the lower sky the same near-black as the top
+  {const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(1,2,10,0)');g.addColorStop(.3,`rgba(1,2,10,${.35*fly})`);g.addColorStop(1,`rgba(1,2,10,${.85*fly})`);c.fillStyle=g;c.fillRect(0,0,W,H)}
+  const spd=reduce?0:.017*(.35+.65*fly),trail=0,act=flyStars.length*(.4+.6*warp);
+  c.globalCompositeOperation='lighter';c.lineCap='round';
+  for(let i=0;i<flyStars.length;i++){const q=flyStars[i];q.z-=spd*dt;if(q.z<.04){q.z+=.96;q.x=r()*2-1;q.y=r()*2-1}
+    if(i>act)continue;
+    const px=vx+q.x/q.z*F,py=vy+q.y/q.z*F;if(px<-40||px>W+40||py<-40||py>H+40)continue;
+    const sz=(1-q.z)*3.4*k+.35,al=fly*Math.min(1,(1-q.z)*1.8)*Math.min(1,(q.z-.04)*14);if(al<=.01)continue;
+    c.globalAlpha=al;
+    if(trail>.004){const z2=q.z+trail,qx=vx+q.x/z2*F,qy=vy+q.y/z2*F;c.strokeStyle=q.c;c.lineWidth=sz*.7;c.beginPath();c.moveTo(qx,qy);c.lineTo(px,py);c.stroke()}
+    if(sz>1.5)c.drawImage(cold,px-sz*2.6,py-sz*2.6,sz*5.2,sz*5.2);c.fillStyle=q.c;c.beginPath();c.arc(px,py,sz*.5,0,7);c.fill()}
+  c.globalAlpha=1;c.globalCompositeOperation='source-over';
+}
 
-let cur=0,awake=false;
+function placeBeats(){const sceneVh=scene.offsetHeight/H*100,range=sceneVh-100;
+  for(const b of document.querySelectorAll('.beat')){const p=+b.dataset.p||0;b.style.top=`calc(${p*range}vh + ${p===0?28:b.dataset.low?54:b.querySelector('.glory')?22:34}vh)`}}
+
+let cur=0,lastT=0;
 function frame(now){
-  const t=now/1000,rect=scene.getBoundingClientRect(),range=rect.height-H,target=clamp(-rect.top/range);
-  cur+=reduce?target-cur:(target-cur)*.09;if(Math.abs(target-cur)<1e-4)cur=target;
+  const t=now/1000,dt=Math.min(.05,lastT?t-lastT:0);lastT=t;
+  const rect=scene.getBoundingClientRect(),range=rect.height-H,target=clamp(-rect.top/range);
+  cur+=reduce?target-cur:(target-cur)*(lite?.25:.1);if(Math.abs(target-cur)<1e-4)cur=target;
   const p=cur,zip=seg(p,.1,.3),a=eio(seg(p,.31,.5)),fold=eio(seg(p,.42,.66)),g=seg(p,.31,.58),hv=seg(p,.84,.9);
   const sr=story.getBoundingClientRect(),cl=seg(H-depart.getBoundingClientRect().top,H*.1,H*1.6);
   const gather=eio(seg(cl,0,.4)),unfold=eio(seg(cl,.2,.6)),lidT=eio(seg(cl,.5,.82)),stitch=seg(cl,.8,1);
+  const fly=eio(seg(H-flyEl.getBoundingClientRect().top,H*.1,H*1.6)),warp=eio(1-clamp((story.getBoundingClientRect().bottom-H)/(H*1.3)));
   const foldE=fold*(1-unfold),lid=lidT>0?OY-20+lidT*(H*.85+20):-1;
-  if(sr.bottom>0){
-    setGap(a,lid);
-    const ay=foldE*58,az=foldE*14+a*2.5*(1-lidT),tx=foldE*W*.035,pyv=OY+H*.8,px=seamX(pyv);
-    HL.style.transform=`translate(${-OX-tx}px,${-OY}px) rotateY(${ay}deg) translate(${px}px,${pyv}px) rotate(${-az}deg) translate(${-px}px,${-pyv}px)`;
-    HR.style.transform=`translate(${-OX+tx}px,${-OY}px) translate(${SW}px,0) rotateY(${-ay}deg) translate(${-SW}px,0) translate(${px}px,${pyv}px) rotate(${az}deg) translate(${-px}px,${-pyv}px)`;
-    shL.style.opacity=shR.style.opacity=Math.min(1,foldE*1.4);
-    const ga=a*(1-lidT),f=ga>.001?`drop-shadow(0 0 ${3+5*ga}px rgba(255,228,180,${.45*ga}))`:'none';HL.style.filter=HR.style.filter=f;
-    flashEl.style.opacity=cl>0?0:(p<.33?seg(p,.31,.33):1-seg(p,.33,.39))*.28;
-    if(a>.0005&&lidT<1)drawInner(t,g,hv,foldE,gather);
+  if(sr.bottom>0&&sr.top<H){
+    if(lidT>=1){if(lastGap!=='sealed'){lastGap='sealed';clipL.style.clipPath='none';HR.style.visibility='hidden'}}
+    else{if(lastGap==='sealed'){HR.style.visibility='';lastGap=''}setGap(a,lid)}
+    const ay=foldE*58,az=foldE*14+a*2.5*(1-lidT),tx=foldE*W*.035,pyv=OY+H*.8,px=seamX(pyv),f2=v=>v.toFixed(2);
+    put(HL,'transform',`translate(${f2(-OX-tx)}px,${f2(-OY)}px) rotateY(${f2(ay)}deg) translate(${f2(px)}px,${f2(pyv)}px) rotate(${f2(-az)}deg) translate(${f2(-px)}px,${f2(-pyv)}px)`);
+    put(HR,'transform',`translate(${f2(-OX+tx)}px,${f2(-OY)}px) translate(${f2(SW)}px,0) rotateY(${f2(-ay)}deg) translate(${f2(-SW)}px,0) translate(${f2(px)}px,${f2(pyv)}px) rotate(${f2(az)}deg) translate(${f2(-px)}px,${f2(-pyv)}px)`);
+    const so=Math.min(1,foldE*1.4).toFixed(3);put(shL,'opacity',so);put(shR,'opacity',so);
+    const ga=lite?0:a*(1-lidT),fl=ga>.001?`drop-shadow(0 0 ${(3+5*ga).toFixed(1)}px rgba(255,228,180,${(.45*ga).toFixed(2)}))`:'none';put(HL,'filter',fl);put(HR,'filter',fl);
+    put(flashEl,'opacity',(cl>0?0:(p<.33?seg(p,.31,.33):1-seg(p,.33,.39))*.28).toFixed(3));
+    const showIn=a>.0005&&lidT<1;put(inner,'visibility',showIn?'visible':'hidden');if(showIn)drawInner(t,g,hv,foldE,gather);
     const swell=Math.sin(Math.PI*seg(cl,0,.75))*1.8+Math.sin(Math.PI*stitch)*.6;
-    drawFx(t,zip,a,Math.max(zip*.5,g*(1-gather))+swell,stitch);
-    lit.setAttribute('opacity',(g*.75*(1-unfold)).toFixed(3));
+    drawFx(t,zip,a,Math.max(zip*.5,g*(1-gather))+swell+fly*1.1,stitch);
+    put(lit,'opacity',(g*.75*(1-unfold)).toFixed(3));
     const st=cl>=.9?'talk':p>.36?'wake':'sleep';if(st!==land.dataset.s)land.dataset.s=st;
-    hint.style.opacity=p>.03?0:1;
+    // the land melts away and the reader drifts out among the stars
+    put(land,'transform',fly>0?`translateY(${(fly*24).toFixed(2)}vh) scaleY(${(1+fly*.45).toFixed(3)})`:'');
+    put(land,'opacity',clamp(1-fly*1.15).toFixed(3));
+    if(!lite)put(land,'filter',fly>0?`blur(${(fly*5).toFixed(1)}px)`:'none');
+    put(skyEl,'transform',fly>0?`scale(${(1+fly*.55).toFixed(3)})`:'');
+    drawSpace(dt,fly,fly>0?warp:0);
+    put(hint,'opacity',p>.03?'0':'1');
   }
   requestAnimationFrame(frame);
 }
@@ -479,7 +520,7 @@ const io=new IntersectionObserver(es=>{for(const e of es)e.target.classList.togg
 for(const el of document.querySelectorAll('[data-anim]'))io.observe(el);
 
 let lw=0,lh=0,rt;
-function onResize(){const w=innerWidth,h=innerHeight;if(Math.abs(w-lw)<2&&Math.abs(h-lh)<140)return;lw=w;lh=h;build();placeBeats()}
+function onResize(){const w=stage.clientWidth||innerWidth,h=stage.clientHeight||innerHeight;if(Math.abs(w-lw)<2&&Math.abs(h-lh)<2)return;lw=w;lh=h;build();placeBeats()}
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(onResize,200)});
 onResize();
 requestAnimationFrame(frame);

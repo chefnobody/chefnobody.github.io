@@ -20,10 +20,6 @@ markdown:           kramdown
 nav:
   - name:           "About"
     href:           "about/"
-  - name:           "Github"
-    href:           "http://github.com/chefnobody"
-  - name:           "Stack Overflow"
-    href:           "http://stackoverflow.com/users/1396884/aaron"
   - name:           "Resume"
     href:           "assets/mac-resume-12-13-2025.pdf"
 
