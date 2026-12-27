@@ -20,6 +20,8 @@
 :root{color-scheme:dark;--night:#04060f;--ink:#efe7d6;--dim:#b9b0a0;--gold:#ffd894;--ember:#ff9a3c}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--night);color:var(--ink)}
+/* stop iPhone Safari from enlarging text on its own (e.g. in landscape), which can push text blocks into each other */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
 h1,h2,.card,.glory{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -186,6 +188,11 @@ h1,h2,.card,.glory{font-family:"Cormorant Garamond","EB Garamond",Georgia,serif}
 .essay .psalm,.essay p.psalm{margin-left:auto;margin-right:auto;width:fit-content;max-width:min(38rem,100%)}
 .essay .psalm .l{display:block;padding-left:1em;text-indent:-1em}.essay .psalm .in{padding-left:2.4em}
 @media (pointer:coarse){.card,.essay p{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,7,18,.8)}}
+/* phones: give the gold scripture lines and the essay heading a soft dark backing so they stay readable over the bright angel */
+@media (pointer:coarse),(max-width:699px){
+  .glory,.essay .verse,.essay h2{background:rgba(5,7,18,.72);padding:14px 18px;border-radius:3px;box-shadow:0 0 24px 8px rgba(5,7,18,.45)}
+  .glory,.essay .verse{text-shadow:0 1px 3px rgba(30,8,0,.9),0 0 18px rgba(255,170,80,.35)}
+}
 </style>
 <section class="essay">
   <h2 data-anim="fade-up">You have heard this story before…</h2>
